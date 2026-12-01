@@ -163,10 +163,10 @@ Cada vez que el usuario solicite avanzar a un paso del plan, el agente debe estr
   - Cierra **Error #19**. Capturadas las 12 corridas de JMeter (`.jtl` + dashboards HTML) y 12 corridas de `ab` en `docs/bench/baseline/` con `0.00%` de error en `c = 1, 10, 50` (en `c = 50` para `GET /books`: mediana `RPS = 4.11`, `p95 = 4,202.40 ms`, `bytes = 83,057`).
 - **Paso 4: Selección Justificada de Técnica (Sección 3.1) [COMPLETADO]**
   - Seleccionada **3.2 Paginación** (cierra **Error #20**). Justificación empírica: en `c = 50`, `GET /books` presenta `p95 = 4,202.40 ms` y `83,057` bytes ya comprimidos con `gzip` (descartando 3.3), mientras `GET /loans/overdue` consume `mean = 9,438.53 ms` en el ciclo secuencial de JMeter acotando la ganancia porcentual de RPS de una caché en memoria (3.4).
-- **Paso 5: Implementación de la Técnica Elegida — 3.2 Paginación (12 pts) [EN CURSO]**
-  - Cierra **Error #20**. Capas a intervenir: `dao/Interface/BookDao.java`, `dao/OrmliteBookDao.java`, `service/Page.java`, `service/BookService.java`, `controller/BookController.java` y `resources/public/app.js`.
-- **Paso 6: Test Automatizado Enfocado (2 pts) [PENDIENTE]**
-  - `BookPaginationTest`, `BookCompressionTest` o `BookCacheTest` + suite previa en verde.
+- **Paso 5: Implementación de la Técnica Elegida — 3.2 Paginación (12 pts) [COMPLETADO]**
+  - Cierra **Error #20**. Auditados y compilados sin errores: `dao/Interface/BookDao.java`, `dao/OrmliteBookDao.java`, `service/Page.java`, `service/BookService.java`, `controller/BookController.java` y `resources/public/app.js`.
+- **Paso 6: Test Automatizado Enfocado — `BookPaginationTest` (2 pts) [EN CURSO]**
+  - Creación de `src/test/java/cl/ucn/disc/arqsist/library/BookPaginationTest.java` sobre SQLite en memoria con 25 libros + suite previa en verde.
 - **Paso 7: Protocolo de Medición After [PENDIENTE]**
   - Misma escalera, máquina y `database-bench.db` en `docs/bench/after/`; validación de mejora `>= 20%` y `> spread` en `c = 50`.
 - **Paso 8: Reporte Final (`docs/benchmark-stage-4.md`), `README.md` y Auditoría Final (11 pts) [PENDIENTE]**
