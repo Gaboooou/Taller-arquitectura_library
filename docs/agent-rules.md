@@ -10,36 +10,36 @@
 - Antes de responder o avanzar en cualquier paso del proyecto, el agente **debe leer y respetar** este archivo (`docs/agent-rules.md`).
 - Cualquier nueva regla indicada por el usuario en el chat debe integrarse y persistirse en esta sección.
 
-### Regla 2: Registro Continuo y Literal de Prompts (`docs/prompts-stage-3.md`)
-- En cada interacción del **Stage 3**, el agente debe registrar el prompt utilizado por el usuario dentro de `docs/prompts-stage-3.md` en orden cronológico (los prompts de etapas previas permanecen cerrados en `docs/prompts-stage-1.md` y `docs/prompts-stage-2.md`).
-- Por cada entrada se debe incluir obligatoriamente (según Sección 6 y Apéndice A de `refactor.stage-3.pdf`):
+### Regla 2: Registro Continuo y Literal de Prompts (`docs/prompts-stage-4.md`)
+- En cada interacción del **Stage 4**, el agente debe registrar el prompt utilizado por el usuario dentro de `docs/prompts-stage-4.md` en orden cronológico (los prompts de etapas previas permanecen cerrados en `docs/prompts-stage-1.md`, `docs/prompts-stage-2.md` y `docs/prompts-stage-3.md`).
+- Por cada entrada se debe incluir obligatoriamente (según Sección 7 y Apéndice A de `refactor.stage-4.pdf`):
   1. **Número** correlativo de la interacción.
-  2. **ID exacto del modelo** utilizado.
+  2. **ID exacto del modelo** utilizado (`gemini-4-neon`).
   3. **Texto exacto del prompt copiado literalmente (*verbatim*)**, sin resumir ni alterar.
   4. **Lista exacta de archivos creados o modificados** en ese paso (el log debe coincidir exactamente con el código entregado; de lo contrario se pierden los 5 puntos).
 
 ### Regla 3: Metodología de Avance Pedagógico (Modo Arquitecto e Ingeniero Senior)
 Cada vez que el usuario solicite avanzar a un paso del plan, el agente debe estructurar su respuesta con:
-1. **Plan de Avance del Paso**: Objetivo arquitectónico, errores del documento que corrige (`Error #...`), archivos involucrados, adaptaciones necesarias al código actual del repositorio y dependencias.
+1. **Plan de Avance del Paso**: Objetivo arquitectónico, errores del documento que corrige (`Error #19`–`#22`), archivos involucrados, adaptaciones necesarias al código actual del repositorio y dependencias.
 2. **Guía "Hazlo tú mismo" (Aprendizaje Activo)**:
-   - Explicación clara, paso a paso, de qué cambios debe realizar el estudiante en el código y **por qué** se diseñan así (contratos explícitos, límites remotos, mapeo de códigos de estado gRPC, deadlines, cohesión, desacoplamiento, etc.).
-   - En los **Cambios Guiados (1 al 10 de Stage 3)**: entregar los fragmentos exactos y advertir las adaptaciones requeridas por la estructura DAO actual (`dao/Interface/MemberDao.java` y `dao/OrmliteMemberDao.java`), dejando que el estudiante los implemente y luego revisándolos.
-   - En el **Cambio 11 (Ejercicio abierto: `SearchMembers`)**: **NO entregar una solución cerrada para copiar y pegar**; guiar con arquitectura, firmas, pistas técnicas y casos de aceptación para que el estudiante escriba su propia implementación y luego el agente la revise exhaustivamente contra la rúbrica.
-3. **Estrategia de Verificación y Revisión de Errores**:
-   - Comandos exactos de verificación (`./gradlew generateProto`, `./gradlew build`, `./gradlew test --tests ...`, `./gradlew run`, `./gradlew runClient`) usando JDK 21+.
-   - Checklist del criterio *"Done when"* de la rúbrica (Sección 6) y la *Definition of Done* (Sección 3.3).
-   - Al avisar el estudiante que completó un paso, el agente inspeccionará los archivos modificados, ejecutará compilación/pruebas y entregará retroalimentación puntual antes de avanzar al siguiente paso.
+   - Explicación clara, paso a paso, de qué cambios debe realizar el estudiante en el código/herramientas y **por qué** se diseñan así (benchmark reproducible, heap fijo, warm-up, Ley de Little, percentiles p50/p95/p99, trade-offs de paginación/gzip/caché).
+   - En los **Cambios Guiados (1 al 5 de Stage 4)**: entregar los fragmentos exactos y advertir las adaptaciones requeridas por la estructura DAO actual (`dao/Interface/*Dao.java` y `dao/Ormlite*Dao.java`), dejando que el estudiante los implemente y luego revisándolos.
+   - En la **Sección 3 (Ejercicio de mejora + Test enfocado)**: guiar con contratos, invariantes, pistas técnicas y casos de aceptación para que el estudiante experimente e implemente la solución, revisándola luego exhaustivamente contra la rúbrica.
+3. **Estrategia de Verificación, Consultas y Revisión de Errores**:
+   - Comandos exactos de verificación (`./gradlew build`, `./gradlew test`, `./gradlew seedBench`, `./gradlew installDist`, `./gradlew --stop`, `jps -lv`, `ab`, `jmeter -n`) usando JDK 21+.
+   - Checklist del criterio *"Done when"* de la rúbrica (Sección 7) y la *Definition of Done* (Sección 4.3).
+   - Realizar consultas intermedias de diseño/decisión con el estudiante y auditar cada paso antes de pasar al siguiente.
 
-### Regla 4: Restricciones Técnicas y Contexto del Repositorio (Stage 3)
-- **Entorno Java y Rutas:** El proyecto requiere **Java 21+** (JDK disponible en `C:\Users\Gabriel Briones\.jdks\openjdk-21.0.2`), Gradle wrapper `9.7.1`, y una **ruta de proyecto solo ASCII** en Windows (sin caracteres como `°` o `ñ`, ya que `protoc` falla con rutas no-ASCII). Con el plugin `0.10.1`, los fuentes generados quedan en `build/generated/sources/proto/main/` (`java/` y `grpc/`).
-- **Versiones fijadas (NO alterar):**
-  - Todos los artefactos `io.grpc:*` en versión `1.85.1` (`grpc-protobuf`, `grpc-stub`, `grpc-netty-shaded`, `grpc-inprocess`, `protoc-gen-grpc-java`).
-  - `com.google.protobuf:protoc` en versión `3.25.9` (**nunca** `4.x`).
-  - Plugin `com.google.protobuf` versión `0.10.1`.
-  - `org.apache.tomcat:annotations-api:6.0.53` en scope `compileOnly`.
-- **Arquitectura DAO local del repositorio:** A diferencia de los listados base del PDF que usan una clase concreta `dao.MemberDao`, este repositorio utiliza interfaces en `cl.ucn.disc.arqsist.library.dao.Interface.*` (`MemberDao`, `BookDao`, `LoanDao`, `ReservationDao`, `CrudDao`) e implementaciones ORMLite en `cl.ucn.disc.arqsist.library.dao.Ormlite*Dao`. Todas las referencias en `MemberService`, `App`, `MemberGrpcTest`, `MemberSearchTest` y el Cambio 11 deben respetar este diseño.
-- **Límite de capas en gRPC:** `MemberGrpcService` nunca toca el DAO directamente (solo habla con `MemberService`). `io.grpc.Status` nunca entra al servicio ni al DAO. El *blocking stub* solo se usa en `MemberClient` / `MemberClientApp`, nunca dentro de un handler REST de Javalin.
-- **Fuera de alcance en Stage 3:** Streaming RPCs, TLS/autenticación/autorización, reflection/health checks/load balancing, gRPC-Web, gRPC para book/loan/reservation, nuevo comportamiento REST.
+### Regla 4: Restricciones Técnicas y Contexto del Repositorio (Stages 3 y 4)
+- **Entorno Java y Rutas:** El proyecto requiere **Java 21+** (JDK disponible en `C:\Users\Gabriel Briones\.jdks\openjdk-21.0.2`), Gradle wrapper `9.7.1`, y ruta ASCII.
+- **Versiones fijadas (NO alterar):** Javalin `7.2.3`, SQLite JDBC `3.53.4.0`, artefactos `io.grpc:*` en `1.85.1`, `protoc:3.25.9`, plugin protobuf `0.10.1`. En Stage 4 **no se agregan dependencias de runtime**, salvo opcionalmente `Caffeine 3.2.x` con una oración de justificación en el reporte si se elige caché.
+- **Arquitectura DAO local del repositorio:** Este repositorio utiliza interfaces en `cl.ucn.disc.arqsist.library.dao.Interface.*` (`BookDao`, `MemberDao`, `LoanDao`, `ReservationDao`, `CrudDao`) e implementaciones ORMLite en `cl.ucn.disc.arqsist.library.dao.Ormlite*Dao`. `BenchmarkSeed`, los cambios de paginación/caché y los tests nuevos deben respetar esta separación interfaz/implementación.
+- **Reglas estrictas de medición en Stage 4:**
+  - Nunca medir sobre `./gradlew run`; usar siempre `./gradlew installDist`, detener el daemon con `./gradlew --stop` y levantar `build/install/library/bin/library.bat` con `$env:DB_URL = 'jdbc:sqlite:database-bench.db'` y heap fijo `-Xms512m -Xmx512m`.
+  - Proceso de servidor fresco por cada nivel de concurrencia (`1, 10, 50, 100`), 1 warm-up de `ab` + 1 warm-up de `jmeter` descartados, seguidos de 3 corridas medidas de `jmeter` y 3 de `ab` con 0% de error.
+  - Leer siempre la fila `GET /books` del dashboard JMeter (nunca la fila `Total`).
+  - Implementar **exactamente una** técnica de la Sección 3 tras capturar el baseline; mejorar al menos **20%** en la métrica primaria a `c = 50` y superar el *spread* (`max - min`).
+- **Fuera de alcance en Stage 4:** Rendimiento gRPC, nuevas features de navegador (salvo ajuste de paginación en `app.js`), TLS/auth, HTTP/2 o HTTP/3, CQRS, cachés externos, connection pooling, async logging, async calls, pruebas de carga distribuidas.
 
 ---
 
@@ -72,6 +72,17 @@ Cada vez que el usuario solicite avanzar a un paso del plan, el agente debe estr
 | 16 | **No deadline** | Confiabilidad | Un servidor colgado bloquea indefinidamente al cliente | Cambio 6 | *(ninguno)* |
 | 17 | **No round trip test** | Verificación | El contrato de red y el mapeo de estados quedan sin verificar de extremo a extremo | Cambio 8 | `MemberGrpcTest` |
 | 18 | **No search path** | Contrato | El llamador debe conocer el ID de BD para leer un miembro; no puede buscar por nombre | Cambio 11 | `MemberSearchTest` |
+
+### 2.3 Errores de Stage 4 (`refactor.stage-4.pdf` Sección 6 — En curso)
+
+| # | Error | Categoría | Impacto | Corregido por Cambios | Test |
+|---|-------|-----------|---------|-----------------------|------|
+| 19 | **No performance baseline** | Verificación | Sin evidencia medida del comportamiento actual ni de regresiones | Cambios 1, 2, 3, 4, 5 | Reporte baseline |
+| 20 | **Unbounded result set** | Contrato | `GET /books` crece con la tabla (payload, serialización y memoria en cliente) | Sección 3.2 | `BookPaginationTest` |
+| 21 | **No response compression** | Performance | Cuerpos JSON grandes viajan sin comprimir (solo aplica si baseline no trae `Content-Encoding: gzip`) | Sección 3.3 | `BookCompressionTest` |
+| 22 | **No read cache** | Performance | Cada lectura repite la consulta a SQLite aunque los datos cambian rara vez | Sección 3.4 | `BookCacheTest` |
+
+> **Nota Stage 4:** Stage 4 cierra obligatoriamente **Error #19** y **exactamente uno** entre **#20, #21 y #22**. Los otros dos deben quedar documentados como abiertos para una etapa futura.
 
 ---
 
@@ -135,3 +146,28 @@ Cada vez que el usuario solicite avanzar a un paso del plan, el agente debe estr
 - **Log IA Stage 3 (`docs/prompts-stage-3.md`) (5 pts) [COMPLETADO]**
   - Actualizado en cada interacción del Stage 3 con el formato exigido en la rúbrica y Apéndice A.
 
+
+---
+
+### Plan Paso a Paso de Stage 4: REST API Performance (En curso — 40 puntos)
+
+> **Rama de trabajo:** `stage-4` | **Documento fuente:** `refactor.stage-4.pdf` (v1.0)
+
+- **Paso 0: Preparación, Gobernanza y Chequeo de Entorno [COMPLETADO]**
+  - Inicialización de `docs/prompts-stage-4.md`, actualización de `docs/agent-rules.md`, creación de rama `stage-4` y verificación con JDK 21.
+- **Paso 1: Cambios Guiados 1 y 5 — Dataset de Benchmark, Switch `DB_URL` y Heap Fijo (3 pts) [COMPLETADO]**
+  - `BenchmarkSeed.java`, `build.gradle` (con `runClient` + `seedBench` + `-Xms512m -Xmx512m`), `App.java`, `.gitignore`, `database-bench.db` y `docs/bench/book-ids.csv` (`10,001` líneas) verificados al 100%.
+- **Paso 2: Cambios Guiados 2 y 3 — Plan JMeter (`docs/bench/library.jmx`) y Escalera `ab` [COMPLETADO]**
+  - `docs/bench/library.jmx`, `build.gradle` (`startScripts`) y `jps -lv` (`-Xms512m -Xmx512m`) verificados. Confirmado que Javalin `7.2.3` ya comprime respuestas grandes con `gzip` por defecto (`82,888` / `83,057` bytes en baseline), descartando Error #21.
+- **Paso 3: Cambio Guiado 4 (Parte A) — Protocolo de Medición Baseline (12 pts) [COMPLETADO]**
+  - Cierra **Error #19**. Capturadas las 12 corridas de JMeter (`.jtl` + dashboards HTML) y 12 corridas de `ab` en `docs/bench/baseline/` con `0.00%` de error en `c = 1, 10, 50` (en `c = 50` para `GET /books`: mediana `RPS = 4.11`, `p95 = 4,202.40 ms`, `bytes = 83,057`).
+- **Paso 4: Selección Justificada de Técnica (Sección 3.1) [COMPLETADO]**
+  - Seleccionada **3.2 Paginación** (cierra **Error #20**). Justificación empírica: en `c = 50`, `GET /books` presenta `p95 = 4,202.40 ms` y `83,057` bytes ya comprimidos con `gzip` (descartando 3.3), mientras `GET /loans/overdue` consume `mean = 9,438.53 ms` en el ciclo secuencial de JMeter acotando la ganancia porcentual de RPS de una caché en memoria (3.4).
+- **Paso 5: Implementación de la Técnica Elegida — 3.2 Paginación (12 pts) [EN CURSO]**
+  - Cierra **Error #20**. Capas a intervenir: `dao/Interface/BookDao.java`, `dao/OrmliteBookDao.java`, `service/Page.java`, `service/BookService.java`, `controller/BookController.java` y `resources/public/app.js`.
+- **Paso 6: Test Automatizado Enfocado (2 pts) [PENDIENTE]**
+  - `BookPaginationTest`, `BookCompressionTest` o `BookCacheTest` + suite previa en verde.
+- **Paso 7: Protocolo de Medición After [PENDIENTE]**
+  - Misma escalera, máquina y `database-bench.db` en `docs/bench/after/`; validación de mejora `>= 20%` y `> spread` en `c = 50`.
+- **Paso 8: Reporte Final (`docs/benchmark-stage-4.md`), `README.md` y Auditoría Final (11 pts) [PENDIENTE]**
+  - Reporte con 10 secciones + Apéndice, tabla de entorno, tabla comparativa, 2 gráficos (Throughput y p95 vs concurrencia), actualización de `README.md` y cierre de `docs/prompts-stage-4.md`.
