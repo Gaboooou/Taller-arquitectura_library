@@ -103,7 +103,7 @@ and members.
 
 | Method | Path                         | Description                                     |
 |--------|------------------------------|-------------------------------------------------|
-| GET    | `/books`                     | List all books                                  |
+| GET    | `/books`                     | List one page of books (`?page=1&size=20`, max `size=100`, returns `{items, page, size, total}`) |
 | POST   | `/books`                     | Add a book `{title, author, isbn, totalCopies}` |
 | GET    | `/books/{id}`                | Get one book                                    |
 | GET    | `/members`                   | List all members                                |
@@ -173,6 +173,25 @@ Start the app with `./gradlew run`. Then run the client in a second terminal:
 ```bash
 ./gradlew runClient
 ./gradlew runClient --args="1 2"
+```
+
+## Performance
+
+Stage 4 adds a reproducible REST benchmark fixture (`database-bench.db`: 10,000 books, 1,000 members, 5,000 loans, and
+1,000 reservations), a fixed JVM heap (`-Xms512m -Xmx512m`), an Apache Bench ladder, and a JMeter load plan
+(`docs/bench/library.jmx`).
+
+- **Implemented technique**: Pagination on `GET /books` (`?page=1&size=20`, `1 <= size <= 100`, ordered by `id` ascending) — closes **Error #20**.
+- **Measured impact at concurrency 50 (JMeter)**: `GET /books` p95 latency dropped from `4,202.40 ms` to `61.00 ms` (`-98.55%`), response size fell from `83,057 bytes` to `463 bytes` (`-99.44%`), and throughput rose from `4.11 RPS` to `5.27 RPS` (`+28.22%`; `26.94 RPS` to `4,830.93 RPS` in single-route `ab`).
+- **Full report**: [`docs/benchmark-stage-4.md`](docs/benchmark-stage-4.md).
+
+Generate the benchmark database and start the packaged server on Windows PowerShell:
+
+```powershell
+./gradlew seedBench installDist
+./gradlew --stop
+$env:DB_URL = 'jdbc:sqlite:database-bench.db'
+build\install\library\bin\library.bat
 ```
 
 ## Build & tests

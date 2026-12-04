@@ -15,3 +15,8 @@
 | 8 | `gemini-4-neon` | Listo | `.gitignore`, `docs/agent-rules.md`, `docs/prompts-stage-4.md`, `docs/bench/baseline/` (24 archivos `.jtl`/`.txt` y 12 carpetas `report-*`) |
 | 9 | `gemini-4-neon` | dame las partes del codigo | `docs/prompts-stage-4.md` |
 | 10 | `gemini-4-neon` | pasemos al paso 6 | `src/main/java/cl/ucn/disc/arqsist/library/dao/Interface/BookDao.java`, `src/main/java/cl/ucn/disc/arqsist/library/dao/OrmliteBookDao.java`, `src/main/java/cl/ucn/disc/arqsist/library/service/Page.java`, `src/main/java/cl/ucn/disc/arqsist/library/service/BookService.java`, `src/main/java/cl/ucn/disc/arqsist/library/controller/BookController.java`, `src/main/resources/public/app.js`, `docs/agent-rules.md`, `docs/prompts-stage-4.md` |
+| 11 | `gemini-4-neon` | puedes pasarme el codigo, agregalo com oregla desde ahora porfavor | `docs/prompts-stage-4.md` |
+| 12 | `gemini-4-neon` | El test paso en verde, podemos pasar al paso 7 | `src/test/java/cl/ucn/disc/arqsist/library/BookPaginationTest.java`, `docs/agent-rules.md`, `docs/prompts-stage-4.md` |
+| 13 | `gemini-4-neon` | Termino la revisión puedes revisarlo y pasar al siguiente paso | `docs/agent-rules.md`, `docs/prompts-stage-4.md`, `docs/bench/after/` (24 archivos `.jtl`/`.txt` y 12 carpetas `report-*`) |
+| 14 | `gemini-4-neon` | Puedes crear los archivos necesarios de este paso | `.gitignore`, `README.md`, `docs/benchmark-stage-4.md`, `docs/agent-rules.md`, `docs/prompts-stage-4.md` |
+| 15 | `gemini-4-neon` | el benchmark puede ser en español | `docs/benchmark-stage-4.md`, `docs/prompts-stage-4.md` |
