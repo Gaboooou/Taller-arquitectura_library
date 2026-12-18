@@ -202,3 +202,69 @@ build\install\library\bin\library.bat
 
 ---
 &copy; 2026 Diego Urrutia-Astorga, Arquitectura de Software, Universidad Católica del Norte.
+
+## Docker
+
+Build and start the application in the background:
+
+```bash
+docker compose up -d --build
+```
+
+View the server logs:
+
+```bash
+docker compose logs -f library
+```
+
+Stop the containers and keep the database data:
+
+```bash
+docker compose down
+```
+
+Run the gRPC client inside a container:
+
+```bash
+docker compose run --rm member-client
+docker compose run --rm member-client 1 2
+```
+
+### Data persistence
+
+The named volume `library-data` stores the SQLite file at `/data/database.db`. Stop the services and delete the volume with this command:
+
+```bash
+docker compose down -v
+```
+
+### Environment variables
+
+| Variable | Read by | Default | Description |
+|----------|---------|---------|-------------|
+| `DB_PATH` | `App` | `database.db` | Path to the SQLite database file (`/data/database.db` in the image). |
+| `GRPC_BIND_HOST` | `App` | `127.0.0.1` | Local interface address for the gRPC server (`0.0.0.0` in the image). |
+| `GRPC_TARGET_HOST` | `MemberClientApp` | `127.0.0.1` | Target host name of the gRPC server (`library` in Compose). |
+
+### Image size and security limits
+
+The `library:stage5` runtime image uses `385 MB` unpacked (`157 MB` compressed; `543 MB` total in the Docker Desktop containerd store).
+
+The REST and gRPC servers use no TLS and no authentication. Compose binds the gRPC port to the host loopback (`127.0.0.1:50051:50051`) to block external network access.
+
+### Acceptance cases
+
+| Case | Command / Action | Observed output |
+|------|------------------|-----------------|
+| 1 | `docker compose up -d --build` | Build passes; `library` reaches `Up (healthy)`. |
+| 2 | Open `http://localhost:7070` | Browser loads SPA with 3 books and 3 members. |
+| 3 | `curl http://localhost:7070/members` | `[{"id":1,"name":"Ada Lovelace",...},...]` |
+| 4 | `docker compose run --rm member-client` | Logs members 1, 2, and 3; exits with code `0`. |
+| 5 | `docker compose run --rm member-client 9999` | Logs `member not found: Member not found: 9999`; exits with code `1`. |
+| 6 | Register member in UI, then `docker compose down` and `docker compose up -d` | New member remains in `library-data`. |
+| 7 | `docker compose down -v`, then `docker compose up -d` | Database resets to the 3 seeded members. |
+| 8 | `docker compose exec library id` | `uid=999(library) gid=999(library) groups=999(library)` |
+| 9 | `docker compose stop library` and `docker compose logs library` | Stops in `< 1 s`; logs `stopping the gRPC server` and `stopping the web server`. |
+| 10 | Edit a Java comment and run `docker compose build` | Dependency layer shows `CACHED`. |
+| 11 | `docker compose up -d` | Starts `library` only; `member-client` stays inactive (`tools` profile). |
+| 12 | `docker image ls library:stage5` | `385 MB` unpacked layers (`157 MB` compressed; `543 MB` containerd store). |
