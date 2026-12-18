@@ -9,3 +9,7 @@
 | 2 | `gemini-4-neon` | de acuerdo conla consulta dos y cuando te pida crear algo lo hacees, pero cada pasa quiero tratar de realizarlo, dame los comnados y codigo y yo lo impkemento | `docs/agent-rules.md`, `docs/prompts-stage-5.md` |
 | 3 | `gemini-4-neon` | avancemos | `docs/c4-stage-5.md`, `docs/agent-rules.md`, `docs/prompts-stage-5.md` |
 | 4 | `gemini-4-neon` | Listo | `docs/c4-stage-5.md`, `docs/agent-rules.md`, `docs/prompts-stage-5.md` |
+| 5 | `gemini-4-neon` | avancemos al siguiente paso | `docs/c4-stage-5.md`, `src/main/java/cl/ucn/disc/arqsist/library/App.java`, `src/main/java/cl/ucn/disc/arqsist/library/MemberClientApp.java`, `docs/agent-rules.md`, `docs/prompts-stage-5.md` |
+| 6 | `gemini-4-neon` | no funciona el primer comando The system cannot find the file specified. | `.dockerignore`, `Dockerfile`, `docs/prompts-stage-5.md` |
+| 7 | `gemini-4-neon` | PASEMOS AL PASO 5 | `docs/agent-rules.md`, `docs/prompts-stage-5.md` |
+| 8 | `gemini-4-neon` | no aparecio el exit code 0 | `docker-compose.yaml`, `docs/agent-rules.md`, `docs/prompts-stage-5.md` |

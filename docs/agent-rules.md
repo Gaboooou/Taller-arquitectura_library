@@ -60,13 +60,13 @@ Cada vez que el usuario solicite avanzar a un paso del plan, el agente debe estr
   - Inicialización de `docs/prompts-stage-5.md`, actualización de `docs/agent-rules.md` y creación de rama `stage-5` verificada.
 - **Paso 1: Parte A (Requests A1 y A2) — Diagramas C4 Nivel 1 (Contexto, 4 pts) y Nivel 2 (Contenedores, 4 pts) [COMPLETADO]**
   - Cierra parcialmente **Error #23**. Auditado `docs/c4-stage-5.md` con secciones A1 (`86` palabras) y A2 (`78` palabras + tabla C4 -> Compose).
-- **Paso 2: Parte A (Request A3) — Diagrama C4 Nivel 3 (Componentes, 7 pts) y Auditoría C4 [COMPLETADO CON OBSERVACIÓN MENOR]**
-  - Cierra completamente **Error #23**. Sección A3 (`65` palabras, 15 componentes, 26 flechas) verificada en `docs/c4-stage-5.md`; pendiente eliminar duplicación accidental de A1/A2 en líneas 78–153.
-- **Paso 3: Parte B (Request B1) — Configuración desde Variables de Entorno (4 pts) [EN CURSO]**
-  - Cierra **Error #25**. Refactorización de `App.java` (`DB_PATH`, `GRPC_BIND_HOST`) y `MemberClientApp.java` (`GRPC_TARGET_HOST`) con logging seguro al inicio y compatibilidad total con `./gradlew build` y `./gradlew run`.
-- **Paso 4: Parte B (Request B2) — Imagen Multi-Stage (`Dockerfile`) y `.dockerignore` (7 pts)**
-  - Cierra parcialmente **Error #24**. Construcción con Eclipse Temurin 21 (JDK -> JRE Debian/Ubuntu), caché de capa Gradle, usuario no-`root`, `/data`, forma *exec* y verificación de tamaño (`< 400 MB`), `id != 0` y `CACHED`.
-- **Paso 5: Parte B (Request B3) — Orquestación con `docker-compose.yaml` (7 pts)**
-  - Cierra **Error #24**. Configuración de servicios `library` y `member-client` (perfil `tools`), healthcheck TCP nativo en `/dev/tcp`, volumen `library-data` y loopback `127.0.0.1:50051:50051`.
-- **Paso 6: Parte B (Request B4) y Verificación Final — Sección `## Docker` en `README.md` (2 pts) y 12 Casos de Aceptación**
+- **Paso 2: Parte A (Request A3) — Diagrama C4 Nivel 3 (Componentes, 7 pts) y Auditoría C4 [COMPLETADO]**
+  - Cierra completamente **Error #23**. Auditado `docs/c4-stage-5.md` limpio (`149` líneas totales, A1 + A2 + A3 sin duplicaciones).
+- **Paso 3: Parte B (Request B1) — Configuración desde Variables de Entorno (4 pts) [COMPLETADO]**
+  - Cierra **Error #25**. Auditados `App.java` (`DB_PATH`, `GRPC_BIND_HOST`) y `MemberClientApp.java` (`GRPC_TARGET_HOST`).
+- **Paso 4: Parte B (Request B2) — Imagen Multi-Stage (`Dockerfile`) y `.dockerignore` (7 pts) [COMPLETADO]**
+  - Cierra parcialmente **Error #24**. Auditada imagen `library:stage5`: usuario `uid=999(library)`, `/app` limpio (`bin/`, `lib/`), tamaño `157 MB` comprimido / `385 MB` capas descomprimidas (`< 400 MB`; `543 MB` uso total en containerd store de Docker Desktop).
+- **Paso 5: Parte B (Request B3) — Orquestación con `docker-compose.yaml` (7 pts) [COMPLETADO]**
+  - Cierra **Error #24**. Auditado `docker-compose.yaml` (`docker compose config` exit `0`, `library` en estado `healthy`, `member-client` exit `0`, `member-client 9999` exit `1`, `stop library` en `834 ms` ejecutando ambos shutdown hooks).
+- **Paso 6: Parte B (Request B4) y Verificación Final — Sección `## Docker` en `README.md` (2 pts) y 12 Casos de Aceptación [EN CURSO]**
   - Documentación ASD-STE100 (`<= 25` palabras/oración), ejecución limpia de los 12 casos de aceptación (Sección 3.6) y comandos de revisión (Sección 4.1), y cierre de `docs/prompts-stage-5.md`.

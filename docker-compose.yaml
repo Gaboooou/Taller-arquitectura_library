@@ -1,0 +1,38 @@
+services:
+  library:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: library:stage5
+    ports:
+      - "7070:7070"
+      - "127.0.0.1:50051:50051"
+    environment:
+      JAVA_OPTS: "-Xms256m -Xmx256m"
+    volumes:
+      - library-data:/data
+    restart: unless-stopped
+    # Use bash built-in /dev/tcp check on port 7070 because the Ubuntu JRE image includes bash and has no curl or wget
+    healthcheck:
+      test: ["CMD", "bash", "-c", "</dev/tcp/127.0.0.1/7070"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+      start_period: 10s
+
+  member-client:
+    image: library:stage5
+    environment:
+      GRPC_TARGET_HOST: "library"
+    entrypoint: ["java", "-cp", "/app/lib/*", "cl.ucn.disc.arqsist.library.MemberClientApp"]
+    command: []
+    depends_on:
+      library:
+        condition: service_healthy
+    profiles:
+      - tools
+    restart: "no"
+
+volumes:
+  library-data:
+  

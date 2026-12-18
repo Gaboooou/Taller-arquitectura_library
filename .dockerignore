@@ -1,0 +1,15 @@
+build/
+.gradle/
+.git/
+.idea/
+docs/
+temp/
+database.db
+database.db-*
+database-bench.db
+database-bench.db-*
+database.sqlite
+jmeter.log
+Dockerfile
+docker-compose.yaml
+.dockerignore
